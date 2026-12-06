@@ -1119,3 +1119,211 @@ img {
 }
 
 
+
+/* ── Wiki-style blog layout (sidebar tree + search) ───────────── */
+.wiki-layout {
+	width: min(100%, 72rem);
+	margin: 0 auto;
+	padding: 2.5rem 1.5rem 4rem;
+	display: grid;
+	grid-template-columns: 15.5rem minmax(0, 1fr);
+	gap: 2.75rem;
+	align-items: start;
+}
+
+.wiki-content {
+	min-width: 0;
+}
+
+/* Post pages inside the wiki layout: drop the standalone centering/padding. */
+.wiki-content .post-page {
+	width: 100%;
+	max-width: 46rem;
+	margin: 0;
+	padding: 0 0 2rem;
+}
+
+/* Sidebar shell */
+.wiki-sidebar {
+	position: sticky;
+	top: 1.5rem;
+	max-height: calc(100vh - 3rem);
+	overflow-y: auto;
+	padding-right: 0.5rem;
+	font-size: 0.82rem;
+	line-height: 1.4;
+}
+
+/* Search box (Pagefind UI) */
+.wiki-search {
+	margin-bottom: 1.1rem;
+	--pagefind-ui-scale: 0.78;
+	--pagefind-ui-primary: var(--foreground);
+	--pagefind-ui-text: var(--foreground);
+	--pagefind-ui-background: #fff;
+	--pagefind-ui-border: var(--border);
+	--pagefind-ui-border-width: 1px;
+	--pagefind-ui-border-radius: 6px;
+	--pagefind-ui-font: inherit;
+}
+
+/* Tree sections */
+.wiki-tree {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+}
+
+.wiki-section > summary,
+.wiki-leaf > summary {
+	list-style: none;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.3rem 0.35rem;
+	border-radius: 5px;
+	font-weight: 600;
+	color: var(--foreground);
+}
+
+.wiki-section > summary::-webkit-details-marker,
+.wiki-leaf > summary::-webkit-details-marker {
+	display: none;
+}
+
+.wiki-section > summary::before,
+.wiki-leaf > summary::before {
+	content: '▸';
+	font-size: 0.7em;
+	color: var(--muted-foreground);
+	transition: transform 0.15s ease;
+}
+
+.wiki-section[open] > summary::before,
+.wiki-leaf[open] > summary::before {
+	transform: rotate(90deg);
+}
+
+.wiki-section > summary:hover,
+.wiki-leaf > summary:hover {
+	background: var(--muted);
+}
+
+.wiki-section-label {
+	flex: 1;
+}
+
+.wiki-leaf > summary {
+	font-weight: 500;
+	font-size: 0.95em;
+}
+
+.wiki-count {
+	font-family: ui-monospace, 'SF Mono', monospace;
+	font-size: 0.7rem;
+	color: var(--muted-foreground);
+	background: var(--muted);
+	border-radius: 999px;
+	padding: 0.05rem 0.45rem;
+}
+
+.wiki-section-link {
+	display: inline-block;
+	margin: 0.1rem 0 0.35rem 1.15rem;
+	font-size: 0.78rem;
+	color: var(--muted-foreground);
+	text-decoration: none;
+}
+
+.wiki-section-link:hover {
+	color: var(--foreground);
+	text-decoration: underline;
+}
+
+.wiki-subtree {
+	margin-left: 0.5rem;
+	border-left: 1px solid var(--border);
+	padding-left: 0.5rem;
+}
+
+.wiki-tree ul {
+	list-style: none;
+	margin: 0.1rem 0 0.4rem;
+	padding-left: 1.2rem;
+	border-left: 1px solid var(--border);
+}
+
+.wiki-leaf-list {
+	margin-left: 0.5rem;
+}
+
+.wiki-tree li {
+	margin: 0.08rem 0;
+}
+
+.wiki-tree li a {
+	display: block;
+	padding: 0.22rem 0.4rem;
+	border-radius: 5px;
+	color: var(--muted-foreground);
+	text-decoration: none;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.wiki-tree li a:hover {
+	background: var(--muted);
+	color: var(--foreground);
+}
+
+.wiki-tree li a.current {
+	background: var(--foreground);
+	color: var(--background, #fff);
+	font-weight: 600;
+}
+
+/* CTF category headings on the grouped listing page */
+.archive-year > h2 .wiki-count {
+	vertical-align: middle;
+}
+
+/* Mobile: collapse the sidebar behind a toggle */
+.wiki-sidebar-toggle,
+.wiki-sidebar-button {
+	display: none;
+}
+
+@media (max-width: 52rem) {
+	.wiki-layout {
+		grid-template-columns: 1fr;
+		gap: 1rem;
+	}
+
+	.wiki-sidebar-button {
+		display: inline-block;
+		align-self: start;
+		padding: 0.4rem 0.8rem;
+		border: 1px solid var(--foreground);
+		border-radius: 6px;
+		font-size: 0.85rem;
+		cursor: pointer;
+		-webkit-user-select: none;
+		user-select: none;
+	}
+
+	.wiki-sidebar {
+		display: none;
+		position: static;
+		max-height: none;
+		margin-bottom: 1rem;
+		padding: 1rem;
+		border: 1px solid var(--border);
+		border-radius: 8px;
+	}
+
+	.wiki-sidebar-toggle:checked ~ .wiki-sidebar {
+		display: block;
+	}
+}

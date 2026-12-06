@@ -42,6 +42,18 @@ collections:
           - { label: Thoughts, value: thoughts }
           - { label: CTF Writeup, value: ctf }
         hint: 'Choose where this post appears: Resources, Knowledge, Thoughts, or CTF Writeup.'
+      - label: CTF category
+        name: category
+        widget: select
+        required: false
+        options:
+          - { label: Web, value: web }
+          - { label: Crypto, value: crypto }
+          - { label: Pwn, value: pwn }
+          - { label: Reverse, value: reverse }
+          - { label: Misc / Forensic, value: misc }
+          - { label: OSINT, value: osint }
+        hint: 'Only for CTF writeups — which challenge category this writeup belongs to (shown as a sub-group in the sidebar).'
       - { label: Publish date, name: pubDate, widget: datetime, format: 'MMM DD YYYY', date_format: 'MMM DD YYYY', time_format: false }
       - { label: Updated date, name: updatedDate, widget: datetime, required: false, format: 'MMM DD YYYY', date_format: 'MMM DD YYYY', time_format: false }
       - { label: Cover image, name: heroImage, widget: image, required: false }

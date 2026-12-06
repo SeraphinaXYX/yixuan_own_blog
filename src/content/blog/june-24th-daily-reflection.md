@@ -1,4 +1,5 @@
 ---
+type: thoughts
 title: June 24th daily reflection
 description: day2 of the Harvard study
 pubDate: Jun 24 2026

@@ -2,6 +2,7 @@
 title: "Do You Know Lika? — 用 constructor.prototype 污染解锁 Handlebars SSTI (FortID CTF)"
 description: FortID CTF web 题：绕过只拦 __proto__ 的校验做原型污染，重新打开 Handlebars 的 proto 访问白名单后 SSTI 读 flag。
 type: ctf
+category: web
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

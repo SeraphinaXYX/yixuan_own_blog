@@ -2,6 +2,7 @@
 title: "Fortune Teller — 格式化字符串写全局变量拿 flag (FortID CTF)"
 description: FortID CTF pwn 题：printf 格式化字符串漏洞，泄漏 PIE base 后用 %n 把全局变量改成 0x1337 触发 win()
 type: ctf
+category: pwn
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

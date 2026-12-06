@@ -2,6 +2,7 @@
 title: "Flag from the Future — 把生命游戏「倒带」回 DejaVu 字形 (FortID CTF)"
 description: flag 被 DejaVu 2.37 字体光栅化成康威生命游戏的初始细胞，跑了若干代后只剩一张乱糟糟的截图，要逆推回初始状态还原文字。
 type: ctf
+category: reverse
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

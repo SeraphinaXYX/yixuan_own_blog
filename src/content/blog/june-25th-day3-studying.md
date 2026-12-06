@@ -1,4 +1,5 @@
 ---
+type: thoughts
 title: June 25th day3 studying
 description: Wednesday and the 3rd day of the studying
 pubDate: Jun 25 2026

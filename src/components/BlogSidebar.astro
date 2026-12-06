@@ -1,0 +1,101 @@
+---
+import { url } from '../lib/url';
+import { buildTree, getSortedPosts } from '../lib/blog-tree';
+
+interface Props {
+	currentId?: string;
+	activeType?: string;
+	activeCategory?: string;
+}
+
+const { currentId, activeType, activeCategory } = Astro.props;
+const tree = buildTree(await getSortedPosts());
+
+const isCurrent = (id: string) => id === currentId;
+---
+
+<aside class="wiki-sidebar" aria-label="Blog contents">
+	{import.meta.env.PROD && (
+		<div class="wiki-search" id="wiki-search"></div>
+	)}
+
+	<nav class="wiki-tree" aria-label="Sections">
+		{tree.map((section) => {
+			const sectionOpen = activeType === section.key;
+			return (
+				<details class="wiki-section" open={sectionOpen}>
+					<summary>
+						<span class="wiki-section-label">{section.label}</span>
+						<span class="wiki-count">{section.count}</span>
+					</summary>
+
+					<a class="wiki-section-link" href={url(section.href)}>Overview &rarr;</a>
+
+					{section.children ? (
+						<div class="wiki-subtree">
+							{section.children.map((leaf) => {
+								const leafOpen = sectionOpen && activeCategory === leaf.key;
+								return (
+									<details class="wiki-leaf" open={leafOpen}>
+										<summary>
+											<span>{leaf.label}</span>
+											<span class="wiki-count">{leaf.count}</span>
+										</summary>
+										<ul>
+											{leaf.posts.map((post) => (
+												<li>
+													<a
+														class:list={{ current: isCurrent(post.id) }}
+														href={url(`/blog/${post.id}/`)}
+														aria-current={isCurrent(post.id) ? 'page' : undefined}
+													>
+														{post.data.title}
+													</a>
+												</li>
+											))}
+										</ul>
+									</details>
+								);
+							})}
+						</div>
+					) : (
+						<ul class="wiki-leaf-list">
+							{section.posts?.map((post) => (
+								<li>
+									<a
+										class:list={{ current: isCurrent(post.id) }}
+										href={url(`/blog/${post.id}/`)}
+										aria-current={isCurrent(post.id) ? 'page' : undefined}
+									>
+										{post.data.title}
+									</a>
+								</li>
+							))}
+						</ul>
+					)}
+				</details>
+			);
+		})}
+	</nav>
+</aside>
+
+{import.meta.env.PROD && (
+	<>
+		<link rel="stylesheet" href={url('/pagefind/pagefind-ui.css')} />
+		<script src={url('/pagefind/pagefind-ui.js')} is:inline></script>
+		<script is:inline define:vars={{ bundlePath: url('/pagefind/') }}>
+			window.addEventListener('DOMContentLoaded', () => {
+				if (window.PagefindUI) {
+					new window.PagefindUI({
+						element: '#wiki-search',
+						bundlePath,
+						showImages: false,
+						showSubResults: true,
+						pageSize: 6,
+						translations: { placeholder: 'Search the blog…' },
+					});
+				}
+			});
+		</script>
+	</>
+)}

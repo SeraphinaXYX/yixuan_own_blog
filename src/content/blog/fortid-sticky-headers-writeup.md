@@ -2,6 +2,7 @@
 title: "Sticky Headers — 用请求走私绕过网关，再 SSTI 拿 RCE (FortID CTF)"
 description: FortID CTF web 题：HTTP 请求走私 + Jinja2 模板注入的组合拳 writeup
 type: ctf
+category: web
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

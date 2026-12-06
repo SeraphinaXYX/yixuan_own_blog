@@ -2,6 +2,7 @@
 title: "Baby Rev — 用 dis 还原一条 T9 短信 (FortID CTF)"
 description: 反汇编 Python 3.10 的 chall.pyc，把手机九宫格按键倒推成一句英文，还原出 flag。
 type: ctf
+category: reverse
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

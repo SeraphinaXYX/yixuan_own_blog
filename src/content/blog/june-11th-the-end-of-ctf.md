@@ -1,4 +1,5 @@
 ---
+type: thoughts
 title: June 11th-the end of CTF
 description: the reflection of the June11th and June 10th
 pubDate: Jun 11 2026

@@ -2,6 +2,7 @@
 title: "Flag from the Past — 去年的 flag 还飘在网上 (FortID CTF)"
 description: FortID CTF OSINT 题：没有附件，要你去找 FortID 去年比赛遗留、至今仍能在网上搜到的一个 flag，靠的是 writeup 站、CTFtime 与搜索引擎 dork。
 type: ctf
+category: web
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

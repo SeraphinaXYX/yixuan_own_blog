@@ -2,6 +2,7 @@
 title: "Sticker Booth — 伪造带票据的贴纸把文件读原语指向 flag.txt (FortID CTF)"
 description: FortID CTF pwn 题：自写池分配器 + booth_ticket 票据校验的文件读原语，逆向出全部对象布局与打印分发逻辑，目标是让一张"贴纸"被当成带票据的内置贴纸去 open(flag.txt)。
 type: ctf
+category: web
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

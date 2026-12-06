@@ -2,6 +2,7 @@
 title: "EU Gift — 被 YAML 坑掉的黑名单放挪威进了门 (FortID CTF)"
 description: 249 个国家全在黑名单里，唯独 NO 被 PyYAML 当成布尔 false 解析，于是用「挪威」签发的 EUDI 凭证就能绕过限制领走 flag。
 type: ctf
+category: web
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

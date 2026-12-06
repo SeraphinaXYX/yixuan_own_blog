@@ -2,6 +2,7 @@
 title: "King Admin — 从受限 XSS 到偷管理员可验证凭证 (FortID CTF)"
 description: FortID CTF web 题：CSP nonce 可预测导致的存储型 XSS，配合 OpenID4VC 可验证凭证钱包拿下管理员登录
 type: ctf
+category: web
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

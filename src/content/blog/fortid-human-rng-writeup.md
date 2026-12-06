@@ -2,6 +2,7 @@
 title: "Human RNG — 用人类「伪随机」比特流异或的 QR 二维码 (FortID CTF)"
 description: FortID CTF Cryptography 题：flag 做成 QR 后被一段「人手敲的随机 01 比特流」异或；流被截断看不到真正的密钥流，但 QR 固定图案给出数百个确切密钥流比特，再配合人类 RNG 过度交替的偏置来重建。
 type: ctf
+category: crypto
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

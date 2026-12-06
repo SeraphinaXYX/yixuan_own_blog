@@ -1,4 +1,5 @@
 ---
+type: knowledge
 title: The daily reflections--June 1st 2026
 description: How to restart the robot over SSH, build a complete map, and enable
   navigation for space capsule operation.

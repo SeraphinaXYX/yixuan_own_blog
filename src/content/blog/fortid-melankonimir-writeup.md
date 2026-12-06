@@ -2,6 +2,7 @@
 title: "Melankonimir — EXIF 里藏着「这张图是生成的」的全部证据 (FortID CTF)"
 description: FortID CTF OSINT 题：一张「废弃医院」照片，但 EXIF 的 UserComment 完整记录了它的文生图 prompt、seed 与 Civitai 模型，地理定位是陷阱。
 type: ctf
+category: misc
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

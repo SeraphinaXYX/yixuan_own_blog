@@ -1,0 +1,39 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import BlogSidebar from '../components/BlogSidebar.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	currentId?: string;
+	activeType?: string;
+	activeCategory?: string;
+}
+
+const { title, description, currentId, activeType, activeCategory } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description} />
+	</head>
+	<body>
+		<div class="site-frame">
+			<Header />
+			<main class="page-main">
+				<div class="wiki-layout">
+					<input type="checkbox" id="wiki-sidebar-toggle" class="wiki-sidebar-toggle" hidden />
+					<label for="wiki-sidebar-toggle" class="wiki-sidebar-button">☰ Contents</label>
+					<BlogSidebar currentId={currentId} activeType={activeType} activeCategory={activeCategory} />
+					<div class="wiki-content">
+						<slot />
+					</div>
+				</div>
+			</main>
+			<Footer />
+		</div>
+	</body>
+</html>

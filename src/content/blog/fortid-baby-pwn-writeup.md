@@ -2,6 +2,7 @@
 title: "Baby Pwn — UAF 改写函数指针调用 win() (FortID CTF)"
 description: FortID CTF 入门 pwn 题：删除 review 后 favourite 变悬空指针，用同大小 draft 复用堆块覆盖 display 函数指针，直接跳 win() 读 flag。
 type: ctf
+category: pwn
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

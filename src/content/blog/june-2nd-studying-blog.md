@@ -1,4 +1,5 @@
 ---
+type: thoughts
 title: June 2nd studying blog
 description: the first class
 pubDate: Jun 23 2026

@@ -1,4 +1,5 @@
 ---
+type: thoughts
 title: June 29th
 description: 今天是接地气的写一些内容
 pubDate: Jun 29 2026

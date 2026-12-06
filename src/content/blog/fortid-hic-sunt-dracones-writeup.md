@@ -2,6 +2,7 @@
 title: "Hic Sunt Dracones — 龙形曲线包裹的 Koblitz 编码 (FortID CTF)"
 description: FortID CTF Cryptography 题：flag 先用 Koblitz 把每个字符编码成椭圆曲线上的点，再用「龙形分形」做一次仿射位移；位移序列与起点无关，差分即可离线还原明文。
 type: ctf
+category: crypto
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

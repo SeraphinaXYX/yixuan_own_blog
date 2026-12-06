@@ -2,6 +2,7 @@
 title: "GDB SaaS — 用 .debug_gdb_scripts 自动加载脚本偷 flag (FortID CTF)"
 description: FortID CTF pwn 题：服务端拿 gdb 反汇编你上传的 ELF，利用 .debug_gdb_scripts 段里的内联脚本在加载 objfile 时被 gdb 自动执行，直接读同目录的 flag.txt。
 type: ctf
+category: misc
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

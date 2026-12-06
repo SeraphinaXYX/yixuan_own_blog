@@ -2,6 +2,7 @@
 title: "DESBox — 用「全同字节密钥」击穿随机置换的 3DES 预言机 (FortID CTF)"
 description: FortID CTF Cryptography 题：伪装成 DOS 模拟器的 3DES 服务在加载密钥前会随机置换字节再异或秘密 MASK，但只要提交 24 个相同字节的密钥，置换就形同虚设，跨两次调用把加密用的密钥搬到解密端即可还原 flag。
 type: ctf
+category: crypto
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

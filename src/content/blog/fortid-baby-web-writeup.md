@@ -2,6 +2,7 @@
 title: "Baby Web — 一颗躲猫猫按钮藏不住的前端 flag (FortID CTF)"
 description: 前端按钮一碰就跑，但点击回调里就把 flag base64 反着拼好了，静态读 JS 直接还原。
 type: ctf
+category: web
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

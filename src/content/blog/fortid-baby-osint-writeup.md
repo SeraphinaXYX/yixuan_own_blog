@@ -2,6 +2,7 @@
 title: "Baby OSINT — 一张萨格勒布集会照拆成四问 (FortID CTF)"
 description: FortID CTF OSINT 入门题：从 Zrinjevac 公园的一张集会照出发，查活动官方名、同日美食节、公共单车 TikTok 统计，拼出四段式 flag。
 type: ctf
+category: osint
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

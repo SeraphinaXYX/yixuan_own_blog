@@ -1,4 +1,5 @@
 ---
+type: thoughts
 title: June 13-June 14th
 description: very wonderful weekend
 pubDate: Jun 13 2026

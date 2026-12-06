@@ -1,4 +1,5 @@
 ---
+type: thoughts
 title: Welcome to My Blog
 description: Yixuan Xie introduces this blog — CS at NTU, projects, and what she
   plans to write about.

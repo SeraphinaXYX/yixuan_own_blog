@@ -2,6 +2,7 @@
 title: poctf-crypto-writeup
 description: 总结
 type: ctf
+category: crypto
 pubDate: Oct 02 2026
 updatedDate: Oct 02 2026
 ---

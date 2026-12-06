@@ -2,6 +2,7 @@
 title: "Bounty Hunter — 折叠式多项式承诺的「假证明」伪造 (FortID CTF)"
 description: FortID CTF Cryptography 题：BugLedger 的 TwinFold-PCS-v2 验证器从不检查每轮折叠多项式是否真由上一轮折出来，只校验单点取值，于是可以把 payout_authorized(271) 的证明值从 0 伪造成 1，骗出 flag。
 type: ctf
+category: crypto
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

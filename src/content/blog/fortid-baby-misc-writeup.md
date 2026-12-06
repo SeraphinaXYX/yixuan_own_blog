@@ -2,6 +2,7 @@
 title: "Baby Misc — 7000 张「大海捞针」图里的异常 tEXt (FortID CTF)"
 description: FortID CTF Misc 题：344MB 压缩包里 7000 个 PNG 全是同一张梗图，真正的 flag 藏在唯一一个 tEXt 评论异常超长的文件的目录路径里。
 type: ctf
+category: misc
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

@@ -1,4 +1,5 @@
 ---
+type: thoughts
 title: June 12 start to learn more about CTF
 description: 励志开始认真学CTF！
 pubDate: Jun 12 2026

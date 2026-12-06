@@ -2,6 +2,7 @@
 title: "Hacker Cinema — 票面日期 vs 分区日期错位导致的 ECDSA nonce 复用 (FortID CTF)"
 description: FortID CTF Cryptography 题：电影院用确定性 nonce 签 ECDSA 票，nonce 取自「kiosk 分区日期」而被签消息取自「票面日期」，两者一旦对同一时间戳给出不同日期就能复用 nonce 还原私钥、伪造中奖票换 flag。
 type: ctf
+category: crypto
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

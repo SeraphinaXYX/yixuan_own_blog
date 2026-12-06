@@ -2,6 +2,7 @@
 title: "Baby Crypto — AES-CTR 用明文当 nonce 的密钥流复用 (FortID CTF)"
 description: FortID CTF Intro/Crypto 题：保险库用 AES-CTR 加密，nonce 竟取 plaintext[:8]，于是只要提交一个前 8 字节和 flag 相同的「秘密」，就能复用同一段密钥流还原整条 flag。
 type: ctf
+category: crypto
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

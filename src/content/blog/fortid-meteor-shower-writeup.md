@@ -2,6 +2,7 @@
 title: "Meteor Shower — 从 NES ROM 里挖出隐藏彩蛋 (FortID CTF)"
 description: 分析一个 iNES 格式的 NES ROM，用 tile 索引解码文字层，挖出藏在彩蛋里的 flag 短语。
 type: ctf
+category: reverse
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

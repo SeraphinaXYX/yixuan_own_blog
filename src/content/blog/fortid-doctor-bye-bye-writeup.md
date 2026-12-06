@@ -2,6 +2,7 @@
 title: "Doctor Bye Bye — ORDER BY 注入做布尔盲注，挖出退休医生的告别信 (FortID CTF)"
 description: FortID CTF web 题：SQLite 的 ORDER BY 子句注入，用 CASE×id 翻转排序构造布尔预言机，盲注逐字节恢复 listed=0 的隐藏记录。
 type: ctf
+category: web
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

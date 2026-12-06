@@ -2,6 +2,7 @@
 title: "Ultimative PHP — 一条请求里串起四种 PHP 弱点 (FortID CTF)"
 description: FortID CTF web 题：参数名污染绕过 WAF、数组绕哈希、双魔术哈希碰撞、unserialize 对象 + strpos 路径穿越读 flag。
 type: ctf
+category: web
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

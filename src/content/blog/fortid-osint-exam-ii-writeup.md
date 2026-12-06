@@ -2,6 +2,7 @@
 title: "OSINT Exam II — 顺着 TBTL 自己的照片把人肉出来 (FortID CTF)"
 description: FortID CTF OSINT 题：延续 TBTL 去年的「OSINT 考试」，六道各一张照片，围绕 Blockhouse 公司的办公室、员工、活动做反搜图与地理定位，逐题提交换 flag。
 type: ctf
+category: osint
 pubDate: Oct 12 2026
 updatedDate: Oct 12 2026
 ---

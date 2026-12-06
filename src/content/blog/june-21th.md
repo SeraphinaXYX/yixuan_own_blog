@@ -1,4 +1,5 @@
 ---
+type: thoughts
 title: June 21th
 description: 这是我在Harvard完成的第一份作业讨论
 pubDate: Jun 21 2026
