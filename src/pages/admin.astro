@@ -9,5 +9,36 @@
 	</head>
 	<body>
 		<script src="https://unpkg.com/decap-cms@3.14.1/dist/decap-cms.js"></script>
+		<script is:inline>
+			// Make the editor's live Preview pane show code blocks the same way
+			// the published site does: a dark, editor-style card. (The dots, the
+			// Copy button and the line numbers are added on the real page.)
+			if (window.CMS) {
+				window.CMS.registerPreviewStyle(
+					`
+					pre {
+						background: #24292e;
+						color: #e1e4e8;
+						border: 1px solid #30363d;
+						border-radius: 8px;
+						padding: 1rem;
+						overflow-x: auto;
+						font-family: ui-monospace, 'SF Mono', monospace;
+						font-size: 0.85rem;
+						line-height: 1.6;
+					}
+					pre code { background: transparent; color: inherit; padding: 0; }
+					:not(pre) > code {
+						background: #eef0f2;
+						padding: 0.1em 0.35em;
+						border-radius: 3px;
+						font-family: ui-monospace, 'SF Mono', monospace;
+						font-size: 0.9em;
+					}
+					`,
+					{ raw: true },
+				);
+			}
+		</script>
 	</body>
 </html>

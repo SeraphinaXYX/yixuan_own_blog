@@ -822,6 +822,107 @@ img {
 	background: transparent;
 }
 
+/* ── Editor-style code blocks ─────────────────────────────── */
+/* A fenced code block is wrapped (see rehypeCodeCard in astro.config.mjs)
+   in <figure class="code-card"> with a title bar: macOS traffic-light dots,
+   the language label, and a Copy button wired up in BlogPost.astro. */
+.prose-article .code-card {
+	margin: 1.5rem 0;
+	border: 1px solid #30363d;
+	border-radius: 8px;
+	overflow: hidden;
+	background: #24292e;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.prose-article .code-card-top {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	padding: 0.5rem 0.8rem;
+	background: #1b1f23;
+	border-bottom: 1px solid #30363d;
+	font-family: ui-monospace, 'SF Mono', monospace;
+	font-size: 0.72rem;
+}
+
+.prose-article .code-dots {
+	display: inline-flex;
+	gap: 0.4rem;
+}
+
+.prose-article .code-dots .dot {
+	width: 0.72rem;
+	height: 0.72rem;
+	border-radius: 50%;
+}
+
+.prose-article .dot-r { background: #ff5f56; }
+.prose-article .dot-y { background: #ffbd2e; }
+.prose-article .dot-g { background: #27c93f; }
+
+.prose-article .code-lang {
+	margin-left: 0.2rem;
+	color: #8b949e;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+.prose-article .code-copy {
+	margin-left: auto;
+	padding: 0.25rem 0.65rem;
+	border: 1px solid #30363d;
+	border-radius: 5px;
+	background: #2d333b;
+	color: #c9d1d9;
+	font-family: inherit;
+	font-size: inherit;
+	cursor: pointer;
+	transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.prose-article .code-copy:hover {
+	background: #3a414b;
+	color: #fff;
+}
+
+.prose-article .code-copy[data-copied] {
+	color: #27c93f;
+	border-color: #27c93f;
+}
+
+/* The highlighted <pre> keeps Shiki's inline background; the card owns the
+   outer shape, so strip the standalone-pre chrome. */
+.prose-article .code-card pre {
+	margin: 0;
+	border-radius: 0;
+	padding: 0.9rem 1rem;
+	font-size: 0.85rem;
+	line-height: 1.65;
+}
+
+/* Line numbers from a CSS counter on the .line spans Shiki emits. */
+.prose-article .code-card pre code {
+	counter-reset: line;
+}
+
+.prose-article .code-card pre code .line::before {
+	counter-increment: line;
+	content: counter(line);
+	display: inline-block;
+	width: 1.4rem;
+	margin-right: 1.1rem;
+	text-align: right;
+	color: #6e7681;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+/* Shiki appends an empty trailing line; don't number it. */
+.prose-article .code-card pre code .line:last-child:empty {
+	display: none;
+}
+
 .prose-article ul,
 .prose-article ol {
 	margin: 1rem 0;

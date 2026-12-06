@@ -48,5 +48,6 @@ collections:
       - label: Body
         name: body
         widget: markdown
-        hint: 'You can paste iframe embed code for videos when needed.'
+        editor_components: ['code-block', 'image']
+        hint: 'Use the </> "Code Block" button (or type ``` ) to insert code — it opens a code editor with a language picker and shows as a dark, VS Code-style block on the site. You can also paste iframe embed code for videos.'
 

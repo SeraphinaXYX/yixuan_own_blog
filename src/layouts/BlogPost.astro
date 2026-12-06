@@ -131,5 +131,43 @@ const isCommentGated = showComments;
 				})();
 			</script>
 		)}
+			<script is:inline>
+				// Copy button for the editor-style code cards (see rehypeCodeCard).
+				document.addEventListener('click', (event) => {
+					const button = event.target.closest('[data-copy]');
+					if (!button) return;
+					const card = button.closest('.code-card');
+					const code = card && card.querySelector('pre code');
+					if (!code) return;
+
+					const reset = () => {
+						button.textContent = 'Copy';
+						button.removeAttribute('data-copied');
+					};
+					const done = () => {
+						button.textContent = 'Copied!';
+						button.setAttribute('data-copied', '');
+						setTimeout(reset, 1600);
+					};
+					const fallback = (text) => {
+						const area = document.createElement('textarea');
+						area.value = text;
+						area.style.position = 'fixed';
+						area.style.opacity = '0';
+						document.body.appendChild(area);
+						area.select();
+						try { document.execCommand('copy'); } catch (_) {}
+						area.remove();
+						done();
+					};
+
+					const text = code.textContent;
+					if (navigator.clipboard && navigator.clipboard.writeText) {
+						navigator.clipboard.writeText(text).then(done).catch(() => fallback(text));
+					} else {
+						fallback(text);
+					}
+				});
+			</script>
 	</body>
 </html>
