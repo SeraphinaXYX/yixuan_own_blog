@@ -2,16 +2,23 @@
 	--font-serif: 'Source Serif 4', 'Noto Serif SC', Georgia, serif;
 	--font-sans: Inter, 'Noto Sans SC', system-ui, sans-serif;
 	--font-pixel: Silkscreen, VT323, ui-monospace, monospace;
-	--background: oklch(0.99 0.002 80);
-	--foreground: oklch(0.18 0 0);
-	--muted: oklch(0.96 0.003 80);
-	--muted-foreground: oklch(0.45 0 0);
-	--border: oklch(0.88 0.003 80);
-	--accent-red: #d64545;
-	--accent-blue: #3a8fb7;
-	--accent-gold: #e0a93b;
-	--accent-green: #6aa84f;
-	--accent-purple: #8a4fb0;
+	--background: #faf9f6;
+	--foreground: #1f1f1f;
+	--muted: #f0eee8;
+	--muted-foreground: #6c6760;
+	--border: #e4e1d9;
+	/* Single, restrained accent — ink blue. Used sparingly for links,
+	   hover, the active nav item and the current page in the wiki tree. */
+	--accent: #2e5a78;
+	--accent-strong: #234657;
+	--accent-soft: #eef2f5;
+	/* Legacy aliases: older rules referenced five accents; collapse them all
+	   onto the single accent so nothing drifts off-palette. */
+	--accent-red: var(--accent);
+	--accent-blue: var(--accent);
+	--accent-gold: var(--accent);
+	--accent-green: var(--accent);
+	--accent-purple: var(--accent);
 }
 
 * {
@@ -33,12 +40,12 @@ body {
 }
 
 a {
-	color: var(--accent-blue);
+	color: var(--accent);
 	text-underline-offset: 3px;
 }
 
 a:hover {
-	color: var(--accent-red);
+	color: var(--accent-strong);
 }
 
 img {
@@ -118,25 +125,9 @@ img {
 .pixel-title {
 	font-family: var(--font-pixel);
 	font-weight: 700;
-	letter-spacing: 0.05em;
+	letter-spacing: 0.04em;
 	line-height: 1;
-	background-image: repeating-linear-gradient(
-		90deg,
-		#2b2b2b 0 6px,
-		#d64545 6px 9px,
-		#2b2b2b 9px 15px,
-		#e0a93b 15px 18px,
-		#2b2b2b 18px 24px,
-		#3a8fb7 24px 27px,
-		#2b2b2b 27px 33px,
-		#6aa84f 33px 36px,
-		#2b2b2b 36px 42px,
-		#8a4fb0 42px 45px
-	);
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
-	text-shadow: none;
+	color: var(--foreground);
 }
 
 .home-page,
@@ -773,7 +764,7 @@ img {
 	margin-top: 2rem;
 	margin-bottom: 0.5rem;
 	font-size: 1rem;
-	color: var(--accent-blue);
+	color: var(--foreground);
 }
 
 .prose-article p {
@@ -788,7 +779,8 @@ img {
 }
 
 .prose-article a:hover {
-	color: var(--muted-foreground);
+	color: var(--accent);
+	text-decoration-color: var(--accent);
 }
 
 .prose-article blockquote {
@@ -1279,8 +1271,8 @@ img {
 }
 
 .wiki-tree li a.current {
-	background: var(--foreground);
-	color: var(--background, #fff);
+	background: var(--accent);
+	color: #fff;
 	font-weight: 600;
 }
 
