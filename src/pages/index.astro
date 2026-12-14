@@ -132,7 +132,7 @@ const recentPosts = posts.slice(0, 8);
 					let jumpHeight = 0;
 					let velocity = 0;
 					let score = 0;
-					let speed = 285;
+					let speed = 230;
 					let isCrouching = false;
 					let airBoosts = 0;
 					let previousTime = 0;
@@ -151,7 +151,7 @@ const recentPosts = posts.slice(0, 8);
 							const nextIsCliff = nextObstacle?.classList.contains('dino-cliff');
 							const currentIsBird = obstacle.classList.contains('dino-bird');
 							const nextIsBird = nextObstacle?.classList.contains('dino-bird');
-							let baseGap = 280;
+							let baseGap = 320;
 							if (currentIsCliff && nextIsCliff) baseGap = 560;
 							else if (currentIsCliff || nextIsCliff) baseGap = 420;
 							else if (currentIsBird && nextIsBird) baseGap = 380;
@@ -180,7 +180,7 @@ const recentPosts = posts.slice(0, 8);
 						jumpHeight = 0;
 						velocity = 0;
 						score = 0;
-						speed = 285;
+						speed = 230;
 						isCrouching = false;
 						airBoosts = 0;
 						previousTime = 0;
@@ -194,8 +194,8 @@ const recentPosts = posts.slice(0, 8);
 					const overlaps = (obstacle) => {
 						const dinoRect = dino.getBoundingClientRect();
 						const obstacleRect = obstacle.getBoundingClientRect();
-						const dinoPadding = 9;
-						const obstaclePadding = 3;
+						const dinoPadding = 14;
+						const obstaclePadding = 5;
 						const horizontalOverlap =
 							dinoRect.right - dinoPadding > obstacleRect.left - obstaclePadding &&
 							dinoRect.left + dinoPadding < obstacleRect.right + obstaclePadding;
@@ -223,8 +223,8 @@ const recentPosts = posts.slice(0, 8);
 						const delta = Math.min((time - previousTime) / 1000 || 0, 0.034);
 						previousTime = time;
 
-						velocity -= 1850 * delta;
-						const maximumJumpHeight = 88 + airBoosts * 18;
+						velocity -= 1600 * delta;
+						const maximumJumpHeight = 108 + airBoosts * 20;
 						jumpHeight = Math.min(
 							maximumJumpHeight,
 							Math.max(0, jumpHeight + velocity * delta),
@@ -232,7 +232,7 @@ const recentPosts = posts.slice(0, 8);
 						if (jumpHeight === 0 && velocity < 0) velocity = 0;
 						renderDino();
 
-						speed = Math.min(520, 285 + score * 0.45);
+						speed = Math.min(400, 230 + score * 0.25);
 						score += delta * 10;
 						scoreElement.textContent = formatScore(score);
 
@@ -247,7 +247,7 @@ const recentPosts = posts.slice(0, 8);
 								const furthestIsCliff = furthestObstacle?.classList.contains('dino-cliff');
 								const currentIsBird = currentObstacle.classList.contains('dino-bird');
 								const furthestIsBird = furthestObstacle?.classList.contains('dino-bird');
-								let minimumGap = 280;
+								let minimumGap = 320;
 								if (currentIsCliff && furthestIsCliff) minimumGap = 560;
 								else if (currentIsCliff || furthestIsCliff) minimumGap = 420;
 								else if (currentIsBird && furthestIsBird) minimumGap = 380;
@@ -281,7 +281,7 @@ const recentPosts = posts.slice(0, 8);
 							animationFrame = requestAnimationFrame(update);
 						}
 						if (jumpHeight <= 1) {
-							velocity = 560;
+							velocity = 620;
 							airBoosts = 0;
 						} else if (allowAirBoost && airBoosts < 2) {
 							velocity = Math.min(690, velocity + 150);
